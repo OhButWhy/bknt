@@ -1,0 +1,25 @@
+# ninja log v6
+3	312	8039143889899540	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_5529639980037610338.dir/gpio.c.json	61c8099a629ab0bb
+313	533	8039143893055868	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_9345438667183768884.dir/main.c.json	225a924e1e7dd8d1
+533	754	8039143895199122	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_13718455021662591040.dir/stm32h7xx_hal_msp.c.json	7c42578609072032
+756	992	8039143897514770	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_138858526813396048.dir/stm32h7xx_it.c.json	176cc60c160a29b5
+993	1194	8039143899867454	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_17674112946089189963.dir/system_stm32h7xx.c.json	87dde41d1857d6fd
+1194	1395	8039143901887002	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_16615345472754380612.dir/stm32h7xx_hal.c.json	37f0ea26b5ac82eb
+1397	1582	8039143903903544	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_12366674521019610983.dir/stm32h7xx_hal_cortex.c.json	f653feb623330b86
+1583	1778	8039143905748732	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_9674813584266033572.dir/stm32h7xx_hal_dma.c.json	89f23f86cca8b947
+1779	1979	8039143907724300	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_8847927584721949306.dir/stm32h7xx_hal_dma_ex.c.json	42872ce4bb0862fb
+1980	2226	8039143909738895	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_16288337332731473271.dir/stm32h7xx_hal_exti.c.json	6beb7ac191b1db03
+2227	2464	8039143912140601	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_12903377153490945474.dir/stm32h7xx_hal_flash.c.json	b6ad1eaa943e1655
+2465	2662	8039143914593149	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_16104162599463500019.dir/stm32h7xx_hal_flash_ex.c.json	825602c2a1d9b933
+2663	2864	8039143916577618	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_1535506308843266431.dir/stm32h7xx_hal_gpio.c.json	c899c7500a7026aa
+2865	3063	8039143918589898	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_898105431699299984.dir/stm32h7xx_hal_hsem.c.json	bc7ce894d56cc6dd
+3063	3254	8039143920581979	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_5695229852296731463.dir/stm32h7xx_hal_i2c.c.json	902485dd5b9facd5
+3255	3457	8039143922490611	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_1250177337458962086.dir/stm32h7xx_hal_i2c_ex.c.json	14c44253bcafec68
+3458	3633	8039143924522692	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_1666463728263255490.dir/stm32h7xx_hal_mdma.c.json	331eaf4287b916bd
+3634	3800	8039143926282572	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_17079995867164309158.dir/stm32h7xx_hal_pwr.c.json	2a3022d0a3654921
+3801	3970	8039143927961248	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_15246118868841072344.dir/stm32h7xx_hal_pwr_ex.c.json	78dd1086a2407108
+3970	4138	8039143929648723	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_13225765640479569234.dir/stm32h7xx_hal_rcc.c.json	433d212523c94ddf
+4139	4298	8039143931328727	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_8109136810448195752.dir/stm32h7xx_hal_rcc_ex.c.json	ad20c8bcde66a895
+4299	4467	8039143932928609	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_10759716583391662451.dir/stm32h7xx_hal_tim.c.json	6cb77ba643687d8a
+4468	4637	8039143934618703	U:/CtrlV/smth/EWARM/smth/BrowseInfo/Src_4956463162958426370.dir/stm32h7xx_hal_tim_ex.c.json	be1a627d45f3170e
+4637	4825	8039143936314205	U:/CtrlV/smth/EWARM/smth/BrowseInfo/compile_commands.json	633d9af2f95aad26
