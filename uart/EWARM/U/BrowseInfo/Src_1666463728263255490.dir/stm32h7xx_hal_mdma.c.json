@@ -2,7 +2,7 @@
 	"arguments" : 
 	[
 		"C:\\iar\\ewarm-9.70.4\\arm\\bin\\iccarm.exe",
-		"U:\\CtrlV\\U\\Drivers\\STM32H7xx_HAL_Driver\\Src\\stm32h7xx_hal_mdma.c",
+		"U:\\CtrlV\\smth\\uart\\Drivers\\STM32H7xx_HAL_Driver\\Src\\stm32h7xx_hal_mdma.c",
 		"-nostdinc",
 		"-undef",
 		"-Wno-unaligned-access",
@@ -16,15 +16,15 @@
 		"-isystem",
 		"C:\\iar\\ewarm-9.70.4\\arm\\inc\\c",
 		"-I",
-		"U:\\CtrlV\\U\\Core\\Inc\\",
+		"U:\\CtrlV\\smth\\uart\\Core\\Inc\\",
 		"-I",
-		"U:\\CtrlV\\U\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\",
+		"U:\\CtrlV\\smth\\uart\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\",
 		"-I",
-		"U:\\CtrlV\\U\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\Legacy\\",
+		"U:\\CtrlV\\smth\\uart\\Drivers\\STM32H7xx_HAL_Driver\\Inc\\Legacy\\",
 		"-I",
-		"U:\\CtrlV\\U\\Drivers\\CMSIS\\Device\\ST\\STM32H7xx\\Include\\",
+		"U:\\CtrlV\\smth\\uart\\Drivers\\CMSIS\\Device\\ST\\STM32H7xx\\Include\\",
 		"-I",
-		"U:\\CtrlV\\U\\Drivers\\CMSIS\\Include\\",
+		"U:\\CtrlV\\smth\\uart\\Drivers\\CMSIS\\Include\\",
 		"--target=armv7m-none-eabi",
 		"-D",
 		"__CHAR_BITS__=8",
@@ -967,7 +967,7 @@
 		"-x",
 		"c"
 	],
-	"directory" : "U:\\CtrlV\\U\\Drivers\\STM32H7xx_HAL_Driver\\Src",
-	"file" : "U:\\CtrlV\\U\\Drivers\\STM32H7xx_HAL_Driver\\Src\\stm32h7xx_hal_mdma.c",
-	"output" : "U:\\CtrlV\\U\\EWARM\\U\\Obj\\STM32H7xx_HAL_Driver_12323373487323971647.dir\\stm32h7xx_hal_mdma.o"
+	"directory" : "U:\\CtrlV\\smth\\uart\\Drivers\\STM32H7xx_HAL_Driver\\Src",
+	"file" : "U:\\CtrlV\\smth\\uart\\Drivers\\STM32H7xx_HAL_Driver\\Src\\stm32h7xx_hal_mdma.c",
+	"output" : "U:\\CtrlV\\smth\\uart\\EWARM\\U\\Obj\\STM32H7xx_HAL_Driver_12323373487323971647.dir\\stm32h7xx_hal_mdma.o"
 }

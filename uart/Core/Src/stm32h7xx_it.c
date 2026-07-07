@@ -45,6 +45,10 @@
 extern volatile uint8_t buffer[];
 extern volatile uint16_t rx_index;
 extern volatile uint8_t rx_packet_ready;
+extern volatile uint8_t  tx_busy;
+extern volatile uint16_t tx_index;
+extern volatile uint16_t s;
+extern void RS_RX_MODE();
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -228,9 +232,36 @@ void TIM2_IRQHandler(void)
 void USART2_IRQHandler(void)
 {
   /* USER CODE BEGIN USART2_IRQn 0 */
-  
-  if (USART2->ISR & (1 << 5))
+  if ((USART2->CR1 & (1 << 26) && USART2->ISR & (1 << 11)))
+    {
+      USART2->ICR = USART_ICR_RTOCF;
+      USART2->CR1 &= ~USART_CR1_RTOIE;
+      rx_packet_ready = 1;
+      
+    } else if((USART2->CR1 & (1 << 6)) && (USART2->ISR & (1 << 6)))
   {
+
+    tx_index = 0;
+    USART2->ICR = USART_ICR_TCCF;
+    //rx_packet_ready = 0;
+    rx_index = 0;
+    RS_RX_MODE();
+    USART2->CR1 &= ~(1 << 6);
+    
+  }else if((USART2->CR1 & (1 << 7)) && USART2->ISR & (1 << 7))
+    {
+      rx_packet_ready = 0;
+      USART2->TDR = buffer[tx_index];  
+      tx_index++;
+      if (tx_index >= rx_index)
+      {
+        USART2->CR1 |= (1 << 6);
+        USART2->CR1 &= ~(1 << 7);
+      }
+    
+    } else if (USART2->ISR & (1 << 5))
+  {
+    tx_index = 0;
     uint8_t recieved = USART2->RDR;
     
     if (rx_index == BUFFER)
@@ -238,12 +269,13 @@ void USART2_IRQHandler(void)
       rx_index = 0;
     }
     
-    buffer[rx_index++] = recieved;
-    
-    TIM2->CNT = 0;
-    TIM2->CR1 |= TIM_CR1_CEN;
-    
-  }
+    buffer[rx_index] = recieved;
+    rx_index++;
+    USART2->CR1 |= USART_CR1_RTOIE;
+    //TIM2->CNT = 0;
+    //TIM2->CR1 |= TIM_CR1_CEN;    
+  } 
+  
   /* USER CODE END USART2_IRQn 0 */
   //HAL_UART_IRQHandler(&huart2);
   /* USER CODE BEGIN USART2_IRQn 1 */
@@ -254,6 +286,11 @@ void USART2_IRQHandler(void)
 /**
   * @brief This function handles UART4 global interrupt.
   */
+
+
+
+
+
 void UART4_IRQHandler(void)
 {
   /* USER CODE BEGIN UART4_IRQn 0 */

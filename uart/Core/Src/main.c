@@ -68,44 +68,39 @@ static void MX_USART2_UART_Init(void);
 
 volatile uint8_t buffer[BUFFER];
 volatile uint16_t rx_index = 0;
+volatile uint16_t tx_index = 0;
 volatile uint8_t  rx_packet_ready = 0;
 volatile uint8_t  tx_busy = 0;
+volatile uint8_t  s = 0;
 
-static inline void RS_TX_MODE(void)
+static void RS_TX_MODE(void)
 {
+  USART2->CR1 &= ~USART_CR1_RXNEIE;
   GPIOD->BSRR = GPIO_PIN_4;
+  USART2->CR1 |= USART_CR1_TXEIE;
+  USART2->CR1 &= ~USART_CR1_TCIE;
+  //USART2->ICR = USART_ICR_TCCF;
+ 
+  
+  //USART2->CR1 |= USART_CR1_TCIE;
 }
 
-static inline void RS_RX_MODE(void)
+void RS_RX_MODE(void)
 {
+  USART2->CR1 &= ~USART_CR1_TXEIE;
+  USART2->CR1 &= ~USART_CR1_TCIE;
+  USART2->CR1 |= USART_CR1_RXNEIE;
+  //USART2->CR1 |= USART_CR1_RTOIE;
+  //USART2->ICR = USART_ICR_TCCF;
   GPIOD->BSRR = (uint32_t)GPIO_PIN_4 << 16;
-}
 
-void RS_SEND(uint8_t* data, uint16_t len)
-{
-  if (tx_busy) return;
-  tx_busy = 1;
-  
-  RS_TX_MODE();
-  
-  for (uint16_t i = 0; i < len; i++)
-  {
-    while ((USART2->ISR & (1 << 7)) == 0) {}
-    USART2->TDR = data[i];
-  }
-  
-  while ((USART2->ISR & (1 << 6)) == 0) {}
-  
-  RS_RX_MODE();
-  
-  USART2->ICR = USART_ICR_TCCF;
-  tx_busy = 0;
 }
 
 void IQR_INIT(void)
-{
+{  USART2->RTOR |= 200;
   USART2->CR1 |= USART_CR1_RXNEIE;
-  TIM2->DIER |= TIM_DIER_UIE;
+  USART2->CR2 |= USART_CR2_RTOEN;
+  //TIM2->DIER |= TIM_DIER_UIE;
 }
 
 /* USER CODE END 0 */
@@ -155,10 +150,11 @@ int main(void)
   while (1)
   {
     if (rx_packet_ready)
-    {
-      RS_SEND((uint8_t*)buffer, rx_index);
-      rx_index = 0;
-      rx_packet_ready = 0;
+    {RS_TX_MODE();
+      
+      //RS_SEND((uint8_t*)buffer, rx_index);
+      //rx_index = 0;
+      //rx_packet_ready = 0;
       
     }
     /* USER CODE END WHILE */

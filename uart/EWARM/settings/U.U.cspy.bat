@@ -25,7 +25,7 @@ if not "%~1" == "" goto debugFile
 
 @echo on 
 
-"C:\iar\ewarm-9.70.4\common\bin\cspybat" -f "U:\CtrlV\U\EWARM\settings\U.U.general.xcl" --backend -f "U:\CtrlV\U\EWARM\settings\U.U.driver.xcl" 
+"C:\iar\ewarm-9.70.4\common\bin\cspybat" -f "U:\CtrlV\smth\uart\EWARM\settings\U.U.general.xcl" --backend -f "U:\CtrlV\smth\uart\EWARM\settings\U.U.driver.xcl" 
 
 @echo off 
 goto end 
@@ -34,7 +34,7 @@ goto end
 
 @echo on 
 
-"C:\iar\ewarm-9.70.4\common\bin\cspybat" -f "U:\CtrlV\U\EWARM\settings\U.U.general.xcl" "--debug_file=%~1" --backend -f "U:\CtrlV\U\EWARM\settings\U.U.driver.xcl" 
+"C:\iar\ewarm-9.70.4\common\bin\cspybat" -f "U:\CtrlV\smth\uart\EWARM\settings\U.U.general.xcl" "--debug_file=%~1" --backend -f "U:\CtrlV\smth\uart\EWARM\settings\U.U.driver.xcl" 
 
 @echo off 
 :end
